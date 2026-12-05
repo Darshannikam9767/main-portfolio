@@ -19,11 +19,11 @@
   }
 }
 
+html,
 body {
   background: #e5e5e0;
   color: black;
-  scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-amiamie);
 }
 
@@ -32,7 +32,7 @@ body {
 }
 
 @utility banner-text-responsive {
-  @apply text-[9vw] sm:text-[10vw] md:text-[9vw] lg:text-[10vw] leading-[10vw] sm:leading-16 md:leading-[8vw] lg:leading-[8vw];
+  @apply text-[9.5vw] sm:text-[10vw] md:text-[9vw] lg:text-[10vw] leading-[10vw] sm:leading-[9vw] md:leading-[8vw] lg:leading-[8vw];
 }
 
 @utility value-text-responsive {
@@ -44,5 +44,5 @@ body {
 }
 
 @utility contact-text-responsive {
-  @apply text-[5vw] sm:text-[6vw/80] md:text-[5vw] lg:text-[4vw];
+  @apply text-[7vw] sm:text-[6vw] md:text-[5vw] lg:text-[4vw];
 }

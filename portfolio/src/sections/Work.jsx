@@ -1,5 +1,6 @@
-import { useRef, useState } from "react"
+import { useCallback, useRef, useState } from "react"
 import AnimatedHeaderText from "../components/AnimatedHeaderText"
+import ProjectDrawer from "../components/ProjectDrawer"
 import { projects } from "../constants"
 import { Icon } from '@iconify/react'
 import gsap from 'gsap'
@@ -15,17 +16,27 @@ const Work = () => {
   const sectionRef = useRef(null)
   const projectRefs = useRef([]);
   const previewRef = useRef(null)
-  projectRefs.current = [];
 
   const [currentIndex, setCurrentIndex] = useState(null)
+  const [selectedIndex, setSelectedIndex] = useState(null)
   const moveX = useRef(null)
   const moveY = useRef(null)
   const overlayRef = useRef([])
-  overlayRef.current = [];
   const mouse = useRef({
     x: 0,
     y: 0
   })
+
+  const handleCloseDrawer = useCallback(() => {
+    setSelectedIndex(null)
+  }, [])
+
+  const handleNavigateDrawer = useCallback((direction) => {
+    setSelectedIndex((prev) => {
+      if (prev === null) return null
+      return (prev + direction + projects.length) % projects.length
+    })
+  }, [])
 
   useGSAP(() => {
     moveX.current = gsap.quickTo(previewRef.current, "x", {
@@ -109,16 +120,26 @@ const Work = () => {
 
   const handleMouseMove = (e) => {
     if (window.innerWidth < 1024) return;
-    mouse.current.x = e.clientX + 24
-    mouse.current.y = e.clientY + 24
+    const preview = previewRef.current
+    if (!preview) return
+
+    const padding = 24
+    const width = preview.offsetWidth || window.innerWidth * 0.42
+    const height = preview.offsetHeight || width * 0.62
+
+    const maxX = Math.max(padding, window.innerWidth - width - padding)
+    const maxY = Math.max(padding, window.innerHeight - height - padding)
+
+    mouse.current.x = Math.min(Math.max(e.clientX + 24, padding), maxX)
+    mouse.current.y = Math.min(Math.max(e.clientY - height / 2, padding), maxY)
+
     moveX.current(mouse.current.x)
     moveY.current(mouse.current.y)
   }
   return (
     <section
       ref={sectionRef}
-      id='work' className='min-h-screen
-    flex flex-col'>
+      id='work' className='min-h-screen flex flex-col overflow-x-clip'>
       <AnimatedHeaderText
         subTitle={"Logic meets Aesthetics, Seamlessly"}
         title={"Works"}
@@ -131,10 +152,20 @@ const Work = () => {
         onMouseMove={handleMouseMove}>
         {projects.map((project, index) => (
           <div key={project.id}
+            role="button"
+            tabIndex={0}
+            aria-label={`View details for ${project.name}`}
             ref={(el) => {
               if (el) projectRefs.current[index] = el;
             }}
             className=" relative flex flex-col gap-1 py-5 cursor-pointer group md:gap-0"
+            onClick={() => setSelectedIndex(index)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                setSelectedIndex(index)
+              }
+            }}
             onMouseEnter={() => handleMouseEnter(index)}
             onMouseLeave={() => handleMouseLeave(index)}
           >
@@ -161,25 +192,37 @@ const Work = () => {
             </div>
 
             {/* mobile preview images */}
-            <div className="relative flex items-center justify-center px-10 lg:hidden h-100">
+            <div className="relative flex h-64 items-center justify-center px-6 sm:h-80 sm:px-10 lg:hidden">
               <img src={project.bgImage}
                 alt={`${project.name}-bg-image`}
-                className=" object-cover w-full h-full rounded-lg brightness-50" />
+                loading="lazy"
+                decoding="async"
+                className="object-cover w-full h-full rounded-lg brightness-50" />
 
               <img src={project.image} alt={`${project.name}-image`}
-                className=" absolute  bg-center px-14 rounded-xl" />
+                loading="lazy"
+                decoding="async"
+                className="absolute max-h-[82%] max-w-[82%] rounded-xl object-contain shadow-2xl" />
             </div>
           </div>
         ))}
 
         {/* desktop view */}
-        <div ref={previewRef} className=" fixed -top-2/6 left-0 z-40 overflow-hidden border-8 border-black pointer-events-none w-[55vw] md:block hidden opacity-0">
+        <div ref={previewRef} className="fixed top-0 left-0 z-40 hidden w-[42vw] max-w-2xl overflow-hidden border-8 border-black opacity-0 pointer-events-none lg:block">
           {currentIndex !== null && (
             <img src={projects[currentIndex].image} alt="preview"
               className="object-cover w-full h-full" />
           )}
         </div>
       </div>
+
+      <ProjectDrawer
+        project={selectedIndex !== null ? projects[selectedIndex] : null}
+        currentIndex={selectedIndex ?? 0}
+        totalCount={projects.length}
+        onClose={handleCloseDrawer}
+        onNavigate={handleNavigateDrawer}
+      />
     </section>
   )
 }

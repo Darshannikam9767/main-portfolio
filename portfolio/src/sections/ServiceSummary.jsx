@@ -50,7 +50,7 @@ const ServiceSummary = () => {
       })
 
       gsap.to(title3, {
-        xPercent: isMobile ? 80 : 30,
+        xPercent: isMobile ? 25 : 30,
         ease: 'none',
         scrollTrigger: {
           trigger: section,
@@ -61,7 +61,7 @@ const ServiceSummary = () => {
       })
 
       gsap.to(title4, {
-        xPercent: isMobile ? -80 : -25,
+        xPercent: isMobile ? -25 : -25,
         ease: 'none',
         scrollTrigger: {
           trigger: section,
@@ -90,7 +90,7 @@ const ServiceSummary = () => {
 
       <div
         ref={title2Ref}
-        className="flex translate-x-13 items-center justify-center gap-3"
+        className="flex translate-x-4 items-center justify-center gap-3 sm:translate-x-13"
       >
         <p className="font-semibold">
           Development
@@ -105,7 +105,7 @@ const ServiceSummary = () => {
 
       <div
         ref={title3Ref}
-        className="flex -translate-x-40 items-center justify-center gap-3"
+        className="flex -translate-x-10 items-center justify-center gap-3 sm:-translate-x-24 md:-translate-x-40"
       >
         <p>APIs</p>
 

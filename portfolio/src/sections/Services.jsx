@@ -72,7 +72,7 @@ const Services = () => {
       {servicesData.map((service, index) => (
         <div
           key={service.title ?? index}
-          className="service-card sticky border-t-2 border-white/30 bg-black px-10 pt-6 pb-12 text-white"
+          className="service-card sticky border-t-2 border-white/30 bg-black px-6 pt-6 pb-12 text-white sm:px-10"
           style={{
             top: 0,
             zIndex: index + 1,
@@ -80,21 +80,21 @@ const Services = () => {
         >
           <div className="flex items-center justify-between gap-4 font-light">
             <div className="flex w-full flex-col gap-6">
-              <h2 className="text-4xl lg:text-5xl">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl">
                 {service.title}
               </h2>
 
-              <p className="text-xl leading-relaxed tracking-widest text-pretty text-white/60 lg:text-2xl">
+              <p className="text-base leading-relaxed tracking-wider text-pretty text-white/60 sm:text-xl sm:tracking-widest lg:text-2xl">
                 {service.description}
               </p>
 
-              <div className="flex flex-col gap-2 text-2xl text-white/80 sm:gap-4 lg:text-3xl">
+              <div className="flex flex-col gap-2 text-lg text-white/80 sm:gap-4 sm:text-2xl lg:text-3xl">
                 {service.items.map((item, itemIndex) => (
                   <div
                     key={`item-${index}-${itemIndex}`}
                   >
                     <h3 className="flex">
-                      <span className="mr-12 text-lg text-white/30">
+                      <span className="mr-6 text-base text-white/30 sm:mr-12 sm:text-lg">
                         0{itemIndex + 1}
                       </span>
 

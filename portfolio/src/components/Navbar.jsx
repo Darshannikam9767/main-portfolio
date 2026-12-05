@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { socials } from '../constants/index'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
@@ -114,6 +114,19 @@ const Navbar = () => {
     setIsOpen(false)
   }
 
+  useEffect(() => {
+    if (!isOpen) return
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        tl.current?.reverse()
+        toggleTl.current?.reverse()
+        setIsOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen])
+
   return (
     <header ref={containerRef}>
       {/* Navigation Drawer */}
@@ -193,7 +206,7 @@ const Navbar = () => {
         onClick={toggleMenu}
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Close menu' : 'Open menu'}
-        className="fixed right-10 top-4 z-60 flex h-14 w-14 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full bg-white shadow-2xl transition-transform duration-300 will-change-transform mix-blend-difference hover:scale-95 active:scale-110 md:h-20 md:w-20"
+        className="fixed right-6 top-4 z-60 flex h-14 w-14 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full bg-white shadow-2xl transition-transform duration-300 will-change-transform mix-blend-difference hover:scale-95 active:scale-110 sm:right-10 md:h-20 md:w-20"
       >
         <span
           ref={topLineRef}

@@ -74,7 +74,7 @@ When I'm not shipping:
     <section
       ref={aboutRef}
       id="about"
-      className="min-h-screen rounded-b-4xl bg-black pt-[10vh]"
+      className="min-h-screen overflow-x-clip rounded-b-4xl bg-black pt-[10vh]"
     >
       <AnimatedHeaderText
         subTitle="Code with purpose, Built to scale"

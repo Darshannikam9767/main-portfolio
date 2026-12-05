@@ -19,6 +19,7 @@ const AnimatedTextLine = ({ text, className }) => {
             force3D: true,
             scrollTrigger: {
                 trigger: containerRef.current,
+                start: 'top 88%',
                 once: true,
             }
         })

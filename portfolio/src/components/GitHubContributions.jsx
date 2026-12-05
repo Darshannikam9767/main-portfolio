@@ -105,11 +105,11 @@ const GitHubContributions = ({ username = 'Darshannikam9767' }) => {
           <p className="text-xs font-light tracking-[0.35rem] text-gold uppercase">
             Live GitHub Activity
           </p>
-          <h3 className="mt-2 text-2xl font-light tracking-wide text-white sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-light tracking-wide text-white sm:text-3xl">
             {status === 'ready' && total !== null
               ? `${total.toLocaleString()} Contributions in the Last Year`
               : 'Contribution Graph'}
-          </h3>
+          </h2>
         </div>
 
         <a
@@ -173,14 +173,12 @@ const GitHubContributions = ({ username = 'Darshannikam9767' }) => {
                       const label = `${day.count} ${day.count === 1 ? 'contribution' : 'contributions'} on ${formatDate(day.date)}`
 
                       return (
-                        <button
+                        <span
                           key={day.date}
-                          type="button"
                           aria-label={label}
                           title={label}
                           onMouseEnter={() => setHoveredDay(day)}
-                          onFocus={() => setHoveredDay(day)}
-                          className={`h-[11px] w-[11px] rounded-[2px] transition-colors duration-150 ${LEVEL_CLASSES[level]}`}
+                          className={`block h-[11px] w-[11px] rounded-[2px] transition-colors duration-150 ${LEVEL_CLASSES[level]}`}
                         />
                       )
                     })}

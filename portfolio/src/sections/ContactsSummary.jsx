@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Square } from 'lucide-react'
 import Marquee from '../components/Marquee'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -46,6 +47,7 @@ const ContactsSummary = () => {
           {
             scale: 1,
             autoAlpha: 1,
+            force3D: true,
             ease: 'none',
             scrollTrigger: {
               trigger: container,
@@ -71,6 +73,7 @@ const ContactsSummary = () => {
           {
             scale: 1,
             autoAlpha: 1,
+            force3D: true,
             ease: 'none',
             scrollTrigger: {
               trigger: container,
@@ -115,7 +118,7 @@ const ContactsSummary = () => {
         reverse={true}
         className="border-y-2 bg-transparent text-black"
         iconClassName="stroke-gold stroke-2 text-primary"
-        icon="material-symbols-light:square"
+        icon={Square}
       />
     </section>
   )

@@ -18,6 +18,7 @@ export function Planet(props) {
         .from(shapeContainer.current.position, {
           y: 5,
           duration: 3,
+          delay: 0.75,
           ease: 'circ.out',
         })
         .from(

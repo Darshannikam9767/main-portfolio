@@ -1,8 +1,7 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useMediaQuery } from 'react-responsive'
 import AnimatedHeaderText from './AnimatedHeaderText'
-
-const HeroCanvas = lazy(() => import('./HeroCanvas'))
+import HeroCanvas from './HeroCanvas'
 
 const Hero = () => {
   const sectionRef = useRef(null)
@@ -43,7 +42,7 @@ shipped from idea to production.`
           title="Darshan Nikam"
           text={text}
           textColor="text-black"
-          isDelay={false}
+          isDelay={true}
         />
       </div>
 
@@ -51,9 +50,7 @@ shipped from idea to production.`
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 h-full w-full"
       >
-        <Suspense fallback={null}>
-          <HeroCanvas isMobile={isMobile} isVisible={isVisible} />
-        </Suspense>
+        <HeroCanvas isMobile={isMobile} isVisible={isVisible} />
       </figure>
     </section>
   )

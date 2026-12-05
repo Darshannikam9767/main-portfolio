@@ -14,8 +14,7 @@ export default defineConfig({
         manualChunks(id) {
           if (
             id.includes('node_modules/three') ||
-            id.includes('@react-three') ||
-            id.includes('node_modules/maath')
+            id.includes('@react-three')
           ) {
             return 'three-vendor'
           }

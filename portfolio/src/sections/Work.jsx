@@ -1,8 +1,9 @@
-import { useCallback, useRef, useState } from "react"
+import { lazy, Suspense, useCallback, useRef, useState } from "react"
 import AnimatedHeaderText from "../components/AnimatedHeaderText"
-import ProjectDrawer from "../components/ProjectDrawer"
 import { projects } from "../constants"
-import { Icon } from '@iconify/react'
+
+const ProjectDrawer = lazy(() => import("../components/ProjectDrawer"))
+import { ArrowUpRight } from 'lucide-react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -26,6 +27,19 @@ const Work = () => {
     x: 0,
     y: 0
   })
+  const previewSize = useRef({
+    width: 0,
+    height: 0
+  })
+
+  const updatePreviewSize = useCallback(() => {
+    const preview = previewRef.current
+    if (!preview) return
+    previewSize.current = {
+      width: preview.offsetWidth || window.innerWidth * 0.42,
+      height: preview.offsetHeight || (window.innerWidth * 0.42) * 0.62,
+    }
+  }, [])
 
   const handleCloseDrawer = useCallback(() => {
     setSelectedIndex(null)
@@ -66,6 +80,7 @@ const Work = () => {
   const handleMouseEnter = (index) => {
     if (window.innerWidth < 1024) return;
     setCurrentIndex(index)
+    updatePreviewSize()
 
     const el = overlayRef.current[index]
     if (!el) return
@@ -119,13 +134,12 @@ const Work = () => {
   }
 
   const handleMouseMove = (e) => {
-    if (window.innerWidth < 1024) return;
-    const preview = previewRef.current
-    if (!preview) return
+    if (window.innerWidth < 1024 || currentIndex === null) return;
+    if (!previewRef.current) return
 
     const padding = 24
-    const width = preview.offsetWidth || window.innerWidth * 0.42
-    const height = preview.offsetHeight || width * 0.62
+    const width = previewSize.current.width || window.innerWidth * 0.42
+    const height = previewSize.current.height || width * 0.62
 
     const maxX = Math.max(padding, window.innerWidth - width - padding)
     const maxY = Math.max(padding, window.innerHeight - height - padding)
@@ -178,7 +192,7 @@ const Work = () => {
             {/* title */}
             <div className=" flex flex-row items-center justify-between px-10 text-black transition-all duration-500 lg:group-hover:px-12 lg:group-hover:text-white">
               <h2 className=" lg:text-[32px] text-[26px] leading-none">{project.name}</h2>
-              <Icon icon="lucide:arrow-up-right" className="md:size-6 size-5" />
+              <ArrowUpRight className="md:size-6 size-5" aria-hidden="true" />
             </div>
             <div className="w-full h-0.5 bg-black/80" />
 
@@ -210,19 +224,27 @@ const Work = () => {
         {/* desktop view */}
         <div ref={previewRef} className="fixed top-0 left-0 z-40 hidden w-[42vw] max-w-2xl overflow-hidden border-8 border-black opacity-0 pointer-events-none lg:block">
           {currentIndex !== null && (
-            <img src={projects[currentIndex].image} alt="preview"
-              className="object-cover w-full h-full" />
+            <img
+              src={projects[currentIndex].image}
+              alt="preview"
+              onLoad={updatePreviewSize}
+              className="object-cover w-full h-full"
+            />
           )}
         </div>
       </div>
 
-      <ProjectDrawer
-        project={selectedIndex !== null ? projects[selectedIndex] : null}
-        currentIndex={selectedIndex ?? 0}
-        totalCount={projects.length}
-        onClose={handleCloseDrawer}
-        onNavigate={handleNavigateDrawer}
-      />
+      {selectedIndex !== null && (
+        <Suspense fallback={null}>
+          <ProjectDrawer
+            project={projects[selectedIndex]}
+            currentIndex={selectedIndex}
+            totalCount={projects.length}
+            onClose={handleCloseDrawer}
+            onNavigate={handleNavigateDrawer}
+          />
+        </Suspense>
+      )}
     </section>
   )
 }

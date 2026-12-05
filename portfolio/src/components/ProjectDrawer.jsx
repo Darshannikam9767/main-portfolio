@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Icon } from '@iconify/react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { useLenis } from 'lenis/react'
 import gsap from 'gsap'
 
@@ -81,7 +81,7 @@ const ProjectDrawer = ({ project, totalCount, currentIndex, onClose, onNavigate 
               aria-label="Close project details"
               className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white transition-colors duration-200 hover:border-gold hover:text-gold"
             >
-              <Icon icon="lucide:x" className="size-5" />
+              <X className="size-5" aria-hidden="true" />
             </button>
           </div>
 
@@ -144,7 +144,7 @@ const ProjectDrawer = ({ project, totalCount, currentIndex, onClose, onNavigate 
                   className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-xs font-medium tracking-[0.2rem] text-black uppercase transition-transform duration-200 hover:scale-[1.02]"
                 >
                   View Project
-                  <Icon icon="lucide:arrow-up-right" className="size-4" />
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
               ) : (
                 <a
@@ -153,7 +153,7 @@ const ProjectDrawer = ({ project, totalCount, currentIndex, onClose, onNavigate 
                   className="inline-flex items-center gap-2 rounded-full border border-gold/60 px-6 py-3 text-xs font-light tracking-[0.2rem] text-gold uppercase transition-colors duration-200 hover:bg-gold hover:text-black"
                 >
                   Request Live Demo / Code
-                  <Icon icon="lucide:arrow-up-right" className="size-4" />
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
               )}
             </div>
@@ -167,7 +167,7 @@ const ProjectDrawer = ({ project, totalCount, currentIndex, onClose, onNavigate 
             onClick={() => onNavigate(-1)}
             className="inline-flex cursor-pointer items-center gap-2 transition-colors hover:text-gold"
           >
-            <Icon icon="lucide:arrow-left" className="size-4" />
+            <ArrowLeft className="size-4" aria-hidden="true" />
             Previous
           </button>
 
@@ -177,7 +177,7 @@ const ProjectDrawer = ({ project, totalCount, currentIndex, onClose, onNavigate 
             className="inline-flex cursor-pointer items-center gap-2 transition-colors hover:text-gold"
           >
             Next
-            <Icon icon="lucide:arrow-right" className="size-4" />
+            <ArrowRight className="size-4" aria-hidden="true" />
           </button>
         </div>
       </aside>

@@ -18,16 +18,19 @@ const Services = () => {
 
       if (!section) return
 
-      // Section scale animation
+      // Section scale animation (GPU-composited; clears transform once sticky cards take over)
       gsap.from(section, {
         scale: 0.9,
-        ease: 'power1.inOut',
+        transformOrigin: 'top center',
+        force3D: true,
+        ease: 'none',
         scrollTrigger: {
           trigger: section,
           start: 'top 80%',
           end: 'top 20%',
-          scrub: true,
+          scrub: 0.6,
           invalidateOnRefresh: true,
+          onLeave: () => gsap.set(section, { clearProps: 'transform' }),
         },
       })
 

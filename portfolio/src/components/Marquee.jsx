@@ -1,4 +1,4 @@
-import { Icon } from '@iconify/react'
+import { Sparkle } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
@@ -6,7 +6,7 @@ import { useGSAP } from '@gsap/react'
 const Marquee = ({
   items,
   className = 'text-white bg-black',
-  icon = 'mdi:star-four-points',
+  icon: IconComponent = Sparkle,
   iconClassName = '',
   reverse = false,
 }) => {
@@ -69,7 +69,7 @@ const Marquee = ({
             className="flex items-center px-16 gap-x-32 text-nowrap shrink-0"
           >
             <span>{item}</span>
-            <Icon icon={icon} className={iconClassName} />
+            <IconComponent className={`size-6 shrink-0 ${iconClassName}`} aria-hidden="true" />
           </div>
         ))}
       </div>

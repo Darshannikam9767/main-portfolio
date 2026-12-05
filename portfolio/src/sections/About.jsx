@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import AnimatedHeaderText from '../components/AnimatedHeaderText'
 import AnimatedTextLine from '../components/AnimatedTextLine'
+import GitHubContributions from '../components/GitHubContributions'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -37,13 +38,15 @@ When I'm not shipping:
       // About section scale animation
       gsap.to(about, {
         scale: 0.9,
+        transformOrigin: 'bottom center',
         force3D: true,
-        ease: 'power1.inOut',
+        ease: 'none',
         scrollTrigger: {
           trigger: about,
-          start: 'bottom 80%',
-          end: 'bottom 20%',
-          scrub: 1,
+          start: 'bottom 60%',
+          end: 'bottom 15%',
+          scrub: 0.8,
+          onLeaveBack: () => gsap.set(about, { clearProps: 'transform' }),
         },
       })
 
@@ -74,7 +77,7 @@ When I'm not shipping:
     <section
       ref={aboutRef}
       id="about"
-      className="min-h-screen overflow-x-clip rounded-b-4xl bg-black pt-[10vh]"
+      className="min-h-screen overflow-x-clip rounded-b-4xl bg-black pt-[10vh] pb-10 will-change-transform"
     >
       <AnimatedHeaderText
         subTitle="Code with purpose, Built to scale"
@@ -101,6 +104,8 @@ When I'm not shipping:
           className="w-full"
         />
       </div>
+
+      <GitHubContributions username="Darshannikam9767" />
     </section>
   )
 }

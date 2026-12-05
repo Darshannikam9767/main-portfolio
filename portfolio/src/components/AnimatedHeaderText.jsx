@@ -21,9 +21,10 @@ const AnimatedHeaderText = ({subTitle, title, text, textColor, withScrollTrigger
         })
 
         tl.from(contextRef.current, {
-            delay:isDelay ? 2 : 0,
+            delay: isDelay ? 0.9 : 0,
             y: "50vh",
             duration: 1,
+            force3D: true,
             ease: "circ.out"
         })
 
@@ -31,12 +32,13 @@ const AnimatedHeaderText = ({subTitle, title, text, textColor, withScrollTrigger
             opacity: 0,
             y: 200,
             duration: 1,
+            force3D: true,
             ease: "circ.out"
         }, "<+0.2")
     }, {scope : contextRef})
 
     return (
-        <div ref={contextRef}>
+        <div ref={contextRef} className="will-change-transform">
             <div style={{
                 clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)"
             }}>

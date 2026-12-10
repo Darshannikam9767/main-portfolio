@@ -105,11 +105,11 @@ const GitHubContributions = ({ username = 'Darshannikam9767' }) => {
           <p className="text-xs font-light tracking-[0.35rem] text-gold uppercase">
             Live GitHub Activity
           </p>
-          <h2 className="mt-2 text-2xl font-light tracking-wide text-white sm:text-3xl">
+          <h3 className="mt-2 text-2xl font-light tracking-wide text-white sm:text-3xl">
             {status === 'ready' && total !== null
               ? `${total.toLocaleString()} Contributions in the Last Year`
               : 'Contribution Graph'}
-          </h2>
+          </h3>
         </div>
 
         <a

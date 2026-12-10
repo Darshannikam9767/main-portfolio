@@ -72,7 +72,7 @@ WE'd love to hear from you and discuss further!`
                 socialRefs.current[0] = el
               }}
             >
-              <h2>E-mail</h2>
+              <h3>E-mail</h3>
 
               <div className="my-2 h-px w-full bg-white/30" />
 
@@ -90,7 +90,7 @@ WE'd love to hear from you and discuss further!`
                 socialRefs.current[1] = el
               }}
             >
-              <h2>Phone</h2>
+              <h3>Phone</h3>
 
               <div className="my-2 h-px w-full bg-white/30" />
 
@@ -108,7 +108,7 @@ WE'd love to hear from you and discuss further!`
                 socialRefs.current[2] = el
               }}
             >
-              <h2>Social Media</h2>
+              <h3>Social Media</h3>
 
               <div className="my-2 h-px w-full bg-white/30" />
 

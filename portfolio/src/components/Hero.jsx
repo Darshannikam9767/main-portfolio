@@ -43,6 +43,7 @@ shipped from idea to production.`
           text={text}
           textColor="text-black"
           isDelay={true}
+          as="h1"
         />
       </div>
 

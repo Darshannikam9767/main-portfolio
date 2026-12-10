@@ -83,9 +83,9 @@ const Services = () => {
         >
           <div className="flex items-center justify-between gap-4 font-light">
             <div className="flex w-full flex-col gap-6">
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl">
+              <h3 className="text-2xl sm:text-4xl lg:text-5xl">
                 {service.title}
-              </h2>
+              </h3>
 
               <p className="text-base leading-relaxed tracking-wider text-pretty text-white/60 sm:text-xl sm:tracking-widest lg:text-2xl">
                 {service.description}
@@ -96,13 +96,13 @@ const Services = () => {
                   <div
                     key={`item-${index}-${itemIndex}`}
                   >
-                    <h3 className="flex">
+                    <h4 className="flex">
                       <span className="mr-6 text-base text-white/30 sm:mr-12 sm:text-lg">
                         0{itemIndex + 1}
                       </span>
 
                       {item.title}
-                    </h3>
+                    </h4>
 
                     {itemIndex < service.items.length - 1 && (
                       <div className="my-2 h-px w-full bg-white/30" />

@@ -191,7 +191,7 @@ const Work = () => {
               }} />
             {/* title */}
             <div className=" flex flex-row items-center justify-between px-10 text-black transition-all duration-500 lg:group-hover:px-12 lg:group-hover:text-white">
-              <h2 className=" lg:text-[32px] text-[26px] leading-none">{project.name}</h2>
+              <h3 className=" lg:text-[32px] text-[26px] leading-none">{project.name}</h3>
               <ArrowUpRight className="md:size-6 size-5" aria-hidden="true" />
             </div>
             <div className="w-full h-0.5 bg-black/80" />

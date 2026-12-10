@@ -4,7 +4,7 @@ import { useGSAP } from '@gsap/react'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import AnimatedTextLine from './AnimatedTextLine'
 gsap.registerPlugin(ScrollTrigger)
-const AnimatedHeaderText = ({subTitle, title, text, textColor, withScrollTrigger = false, isDelay = false,}) => {
+const AnimatedHeaderText = ({subTitle, title, text, textColor, withScrollTrigger = false, isDelay = false, as: Heading = 'h2'}) => {
 
     const contextRef = useRef(null)
     const headerRef = useRef(null)
@@ -48,7 +48,7 @@ const AnimatedHeaderText = ({subTitle, title, text, textColor, withScrollTrigger
                     </p>
 
                     <div className='px-6 sm:px-10'>
-                        <h1 className={`flex flex-col flex-wrap gap-12 ${textColor} uppercase banner-text-responsive sm:gap-16 md:block `}>{title}</h1>
+                        <Heading className={`flex flex-col flex-wrap gap-12 ${textColor} uppercase banner-text-responsive sm:gap-16 md:block `}>{title}</Heading>
                     </div>
                 </div>
             </div>
